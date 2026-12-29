@@ -26,10 +26,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ByteUnit" Version="1.0.2" />
+    <PackageReference Include="ByteUnit" Version="1.0.3" />
     <PackageReference Include="Microsoft.DotNet.UpgradeAssistant.Extensions.Default.Analyzers" Version="0.4.421302">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Windows.Compatibility" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Windows.Compatibility" Version="11.0.1" />
   </ItemGroup>
 </Project>

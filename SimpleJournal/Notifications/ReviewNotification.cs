@@ -28,7 +28,7 @@ namespace SimpleJournal.Notifications
                 Description = Properties.Resources.strReviewNotification_RateSimpleJournal,
                 HandleUserInteractionAsync = new Func<Task>(() =>
                 {
-                    GeneralHelper.OpenUri(new Uri(Consts.ReviewStore));
+                    GeneralHelper.OpenUri(new Uri(Consts.ReviewStoreUrl));
 
                     Settings.Instance.UserRatedOrClosedNotification = true;
                     Settings.Instance.Save();

@@ -4242,7 +4242,7 @@ namespace SimpleJournal
 
         private void ButtonReview_Click(object sender, RoutedEventArgs e)
         {
-            if (!GeneralHelper.OpenUri(new Uri(Consts.ReviewStore)))
+            if (!GeneralHelper.OpenUri(new Uri(Consts.ReviewStoreUrl)))
                 MessageBox.Show(SimpleJournal.Properties.Resources.strFailedToOpenReview, SharedResources.Resources.strError, MessageBoxButton.OK, MessageBoxImage.Error);
             else
             {
