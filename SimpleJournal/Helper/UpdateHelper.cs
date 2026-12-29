@@ -13,7 +13,7 @@ namespace Helper
     public class UpdateHelper
     {
         private static UpdateInfo cache = null;
-   
+
         /// <summary>
         /// Checks if there is a new SimpleJournal version available
         /// </summary>
@@ -21,7 +21,7 @@ namespace Helper
         public static async Task<UpdateInfo> CheckForUpdatesAsync()
         {
             var now = DateTime.Now;
-      
+
             // Load cache from file!
             if (System.IO.File.Exists(Consts.UpdateCacheFilePath))
             {
@@ -36,18 +36,20 @@ namespace Helper
             }
 
             bool deleteCache = false;
+            if (cache != null)
+            {
 #if UWP
-
-            if (cache.Version < Consts.StoreVersion)
-            {
-                deleteCache = true;      
-            }
+                if (cache.Version < Consts.StoreVersion)
+                {
+                    deleteCache = true;      
+                }
 #else
-            else if (cache.Version < Consts.NormalVersion)
-            {
-                deleteCache = true; 
-            }
+                if (cache.Version < Consts.NormalVersion)
+                {
+                    deleteCache = true;
+                }
 #endif
+            }
 
             if (deleteCache)
             {
