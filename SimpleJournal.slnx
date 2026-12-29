@@ -109,6 +109,8 @@
     <File Path="Store Packages/ReferencePackage (SimpleJournal) (82) (1.640.0.0) (01.11.23).msix" />
     <File Path="Store Packages/ReferencePackage (SimpleJournal) (85) (1.660.0.0) (26.03.24).msix" />
     <File Path="Store Packages/ReferencePackage (SimpleJournal) (86) (1.670.0.0) (28.12.24).msix" />
+    <File Path="Store Packages/ReferencePackage (SimpleJournal) (90) (1.730.0.0) (29.12.26).msix" />
+    <File Path="Store Packages/ReferencePackage (SimpleJournal) (91) (1.730.1.0) (29.12.26).msix" />
   </Folder>
   <Project Path="SimpleJournal/SimpleJournal.csproj">
     <Platform Solution="Debug|x64" Project="x64" />

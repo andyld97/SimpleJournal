@@ -9,29 +9,31 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid>
         <Grid.Resources>
-            <BooleanToVisibilityConverter x:Key="boolToVisibiltyConverter" />
-            <Style TargetType="{x:Type TextBlock}">
-                <Setter Property="Foreground" Value="{DynamicResource Fluent.Ribbon.Brushes.Black}" />
-                <Setter Property="FontFamily" Value="Segoe UI" />
-                <Setter Property="FontWeight" Value="Bold" />
-            </Style>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+
+                <BooleanToVisibilityConverter x:Key="boolToVisibiltyConverter" />
+                <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Foreground" Value="{DynamicResource Fluent.Ribbon.Brushes.Black}" />
+                    <Setter Property="FontFamily" Value="Segoe UI" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Style>
+            </ResourceDictionary>
         </Grid.Resources>
         <StackPanel>
 
             <TextBlock Text="{x:Static res:Resources.strDefaultColors}" Margin="5,2" FontWeight="Bold" />
-            
-            <mah:ColorPalette x:Name="DefaultColors" SelectionChanged="DefaultColors_SelectionChanged" BorderThickness="0" ItemsSource="{x:Static controls:ColorPalette.StandardColorsPalette}">
-                <mah:ColorPalette.Header>
-                    <TextBlock Width="0" Height="0" />
-                </mah:ColorPalette.Header>
-            </mah:ColorPalette>
 
-            <Expander x:Name="Expander" Padding="2">
+            <mah:ColorPalette x:Name="DefaultColors" Header="{x:Null}" mah:HeaderedControlHelper.HeaderBackground="Transparent" mah:HeaderedControlHelper.HeaderMargin="0" BorderThickness="0" SelectionChanged="DefaultColors_SelectionChanged" ItemsSource="{x:Static controls:ColorPalette.StandardColorsPalette}" />
+
+            <Expander x:Name="Expander" Margin="0,2,0,0" BorderThickness="0" Padding="2" mah:HeaderedControlHelper.HeaderBackground="Transparent" mah:HeaderedControlHelper.HeaderForeground="{DynamicResource Fluent.Ribbon.Brushes.Black}" Foreground="{DynamicResource Fluent.Ribbon.Brushes.Black}">
                 <Expander.Header>
                     <TextBlock Text="{x:Static res:Resources.strColors}" FontWeight="Bold" Foreground="{DynamicResource Fluent.Ribbon.Brushes.Black}" />
                 </Expander.Header>
             </Expander>
-            <mah:ColorPalette x:Name="AdvancedColors" Visibility="{Binding ElementName=Expander, Path=IsExpanded, Converter={StaticResource Fluent.Ribbon.Converters.BoolToVisibilityConverter}}" SelectionChanged="AdvancedColors_SelectionChanged" BorderThickness="0" Header="{x:Null}"     ItemsSource="{x:Static mah:BuildInColorPalettes.WpfColorsPalette}"  />
+            <mah:ColorPalette x:Name="AdvancedColors" Header="{x:Null}" mah:HeaderedControlHelper.HeaderBackground="Transparent" mah:HeaderedControlHelper.HeaderMargin="0" BorderThickness="0" Visibility="{Binding ElementName=Expander, Path=IsExpanded, Converter={StaticResource Fluent.Ribbon.Converters.BoolToVisibilityConverter}}" SelectionChanged="AdvancedColors_SelectionChanged" ItemsSource="{x:Static mah:BuildInColorPalettes.WpfColorsPalette}" />
         </StackPanel>
     </Grid>
 </UserControl>
